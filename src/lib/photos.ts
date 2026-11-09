@@ -9,6 +9,13 @@ import {
 // Android version; the web one is ./photos.web.ts (same exports)
 export const supportsAlbums = true;
 
+// width/height are null when unknown (the slideshow then treats it as landscape)
+export interface Photo {
+  uri: string;
+  width: number | null;
+  height: number | null;
+}
+
 export interface AlbumOption {
   id: string;
   title: string;
@@ -41,14 +48,16 @@ export async function listAlbums(): Promise<AlbumOption[]> {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
-// Returns the image URIs of an album. On Android the asset id already is
-// its content:// URI, which expo-image loads directly (no extra lookup).
-export async function getSlideshowPhotos(albumId: string | null): Promise<string[]> {
+// Returns the images of an album with their size. On Android the asset id
+// already is its content:// URI, which expo-image loads directly, and the
+// metadata query reads width/height from MediaStore (already swapped for
+// EXIF rotation) without decoding any file.
+export async function getSlideshowPhotos(albumId: string | null): Promise<Photo[]> {
   if (!albumId) return [];
   const assets = await new Query()
     .album(new Album(albumId))
     .eq(AssetField.MEDIA_TYPE, MediaType.IMAGE)
     .orderBy({ key: AssetField.CREATION_TIME, ascending: false })
-    .exe();
-  return assets.map((asset) => asset.id);
+    .exeForMetadata();
+  return assets.map(({ id, width, height }) => ({ uri: id, width, height }));
 }
