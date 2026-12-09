@@ -10,6 +10,8 @@ Built as an Android launcher, it starts automatically when the device boots, loc
 >
 > 📝 The full story: **[From e-waste to smart dashboard: replacing Amazon's OS on the Echo Show 8](https://www.linkedin.com/pulse/from-e-waste-smart-dashboard-replacing-amazons-os-8-salvarez-rezende-sh7vf/)** (LinkedIn article documenting the whole process).
 
+![Screenshot — Echo Dashboard](screenshot.png)
+
 ### Motivation
 
 Amazon's Echo Show devices are capable hardware — a good 8" screen, decent speakers, always plugged in — held back by ads, telemetry and a locked-down OS. That changed when the XDA community published a way to free them:
